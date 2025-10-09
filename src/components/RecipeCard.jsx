@@ -1,8 +1,14 @@
 import React from "react";
+import { useNavigate } from "react-router";
 
 const RecipeCard = ({ elem }) => {
+  const navigate = useNavigate();
+
   return (
-    <div className="w-[30%] h-[40%] p-4 rounded-xl border border-gray-300 shadow-xl flex flex-col gap-4">
+    <div
+      onClick={() => navigate(`/recipe/detail/${elem.recipeName}`)}
+      className="w-[30%] h-[40%] p-4 rounded-xl border border-gray-300 shadow-xl flex flex-col gap-4"
+    >
       <div className="h-[70%] w-full overflow-hidden rounded-xl">
         <img className="h-full w-full object-center" src={elem.image} alt="" />
       </div>

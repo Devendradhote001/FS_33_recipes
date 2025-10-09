@@ -1,8 +1,12 @@
-import React, { useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import ChefCard from "./ChefCard";
+import { useNavigate } from "react-router";
+import { MyStore } from "../context/MyContext";
 
 const Chef = () => {
-  const [chefs, setChefs] = useState([
+  const navigate = useNavigate();
+
+  const [dummyChefs, setDummyChefs] = useState([
     {
       name: "Ranveer brar",
       speciality: "indian cuisine",
@@ -25,13 +29,27 @@ const Chef = () => {
       pic: "https://images.tv9hindi.com/wp-content/uploads/2024/03/cropped-dolly-chai-latest-update-news-in-hindi.jpg?w=900&enlarge=true",
     },
   ]);
+
+  console.log(dummyChefs);
+
+  let { chefs } = useContext(MyStore);
+
+  useEffect(() => {
+    if (chefs.length) {
+      chefs.map((elem) => setDummyChefs((prev) => [...prev, elem]));
+    }
+  }, [chefs.length]);
+
   return (
     <div className="flex w-full flex-col items-end gap-4 p-4">
-      <button className="px-4 py-2 w-40 text-xl  text-white bg-green-600/70 rounded-xl cursor-pointer">
+      <button
+        onClick={() => navigate("/add-chef")}
+        className="px-4 py-2 w-40 text-xl  text-white bg-green-600/70 rounded-xl cursor-pointer"
+      >
         Add Chef
       </button>
       <div className="flex gap-5 w-full">
-        {chefs.map((elem, i) => {
+        {dummyChefs.map((elem, i) => {
           return <ChefCard key={i} elem={elem} />;
         })}
       </div>

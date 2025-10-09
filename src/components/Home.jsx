@@ -1,9 +1,19 @@
-import React, { useContext } from "react";
+import React, { useContext, useEffect } from "react";
 import RecipeCard from "./RecipeCard";
 import { MyStore } from "../context/MyContext";
 
 const Home = () => {
   const { recipes } = useContext(MyStore);
+
+  useEffect(() => {
+    let timer = setInterval(() => {
+      console.log("hello");
+    }, 1000);
+
+    return () => {
+      clearInterval(timer);
+    };
+  });
 
   return (
     <div className="min-h-screen w-full flex gap-5 p-4">
